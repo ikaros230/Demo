@@ -1,0 +1,19 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	linux-tools-generic \
+	linux-tools-common \
+	perl \
+	git \
+	ca-certificates \
+	&& rm -rf /var/lib/apt/lists/*
+
+RUN git clone --depth 1 https://github.com/brendangregg/FlameGraph.git /flamegraph
+
+WORKDIR /work
+COPY . /work/
+
+RUN chmod +x /work/bin/*.sh /work/tools/*.sh /work/scripts/*.sh
+
+CMD ["/work/scripts/smoke-inner.sh"]

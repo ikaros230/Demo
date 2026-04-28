@@ -1,0 +1,18 @@
+[Unit]
+Description=Continuous CPU profiling (perf segments)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/continuous-perf
+# Adjust path if PREFIX != /usr/local (see Makefile install).
+ExecStart=/usr/local/lib/continuous-perf/bin/continuous-perf-daemon.sh
+Restart=always
+RestartSec=5
+Nice=10
+# Optional hard cap (uncomment if needed):
+# CPUQuota=30%
+
+[Install]
+WantedBy=multi-user.target
